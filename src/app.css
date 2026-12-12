@@ -1,0 +1,145 @@
+/*
+ * Colour tokens: every one is light-dark(<light>, <dark>), so both modes are
+ * defined side by side. The mode follows `color-scheme`: the system preference
+ * by default, or the one chosen with the toggle (data-theme on <html>).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Page and surfaces */
+  --bg: light-dark(#f4f5f7, #0d0f13);
+  --surface: light-dark(#ffffff, #16191f);
+  --surface-muted: light-dark(#f1f3f6, #1f232b);
+  --input-bg: light-dark(#ffffff, #0f1216);
+  --border: light-dark(#e1e4ea, #262b34);
+  --border-strong: light-dark(#c9cdd5, #3a404c);
+
+  /* Text */
+  --text: light-dark(#15171c, #eceef2);
+  --text-muted: light-dark(#4a505c, #b0b6c2);
+  --text-subtle: light-dark(#5a6070, #949bab);
+
+  /*
+   * Colour carries meaning only: orange = taxes (tramos, IRPF withheld),
+   * green = the EPSV saving. Everything else, controls included, is neutral ink.
+   */
+  --primary: light-dark(#15171c, #eceef2);
+  --primary-text: light-dark(#ffffff, #15171c);
+  /* Tick on the selected option: between --primary-text and --primary */
+  --tick: light-dark(#c9cdd5, #4a505c);
+
+  /* Net pay split bar: net in ink, IRPF in the tax orange, Social Security in grey */
+  --split-net: light-dark(#3a3f4a, #d5d9e0);
+  --split-irpf: light-dark(#e98a5e, #d1661a);
+  --split-ss: light-dark(#b3b9c4, #5a6070);
+
+  /* EPSV */
+  --epsv: light-dark(#0b7a55, #3ccf91);
+  --epsv-strong: light-dark(#075a3e, #8ae6bd);
+  --epsv-soft: light-dark(#e6f4ee, #102b20);
+  --epsv-slice: light-dark(rgba(11, 122, 85, 0.32), rgba(60, 207, 145, 0.45));
+
+  /* EPSV slider */
+  --range-track: light-dark(#dde1e8, #333944);
+  --range-thumb: light-dark(#ffffff, #16191f);
+  --range-thumb-shadow: light-dark(rgba(16, 24, 40, 0.28), rgba(0, 0, 0, 0.65));
+
+  /*
+   * Tramos of the scale, lowest to highest. Light mode goes from pale to deep
+   * orange; dark mode from dark to bright orange, so higher tramos always
+   * stand out more. Each tramo has the text colour that reads on it.
+   */
+  --tramo-1: light-dark(#fdebdd, #3a2418);
+  --tramo-2: light-dark(#fbd3b5, #4e2d19);
+  --tramo-3: light-dark(#f8bd95, #653517);
+  --tramo-4: light-dark(#f3a57a, #7d3f14);
+  --tramo-5: light-dark(#e98a5e, #954811);
+  --tramo-6: light-dark(#d9714a, #ad520e);
+  --tramo-7: light-dark(#b4502c, #d1661a);
+  --tramo-8: light-dark(#8e3a1e, #f0883a);
+  --tramo-ink-1: light-dark(#3d1a08, #f6dccb);
+  --tramo-ink-2: light-dark(#3d1a08, #f6dccb);
+  --tramo-ink-3: light-dark(#3d1a08, #f6dccb);
+  --tramo-ink-4: light-dark(#3d1a08, #fbe6d8);
+  --tramo-ink-5: light-dark(#2a1005, #fff1e6);
+  --tramo-ink-6: light-dark(#2a1005, #fff5ee);
+  --tramo-ink-7: light-dark(#ffffff, #1e0d03);
+  --tramo-ink-8: light-dark(#ffffff, #1e0d03);
+
+  /* Theme toggle */
+  --toggle-track: light-dark(#e6e9ef, #262b34);
+  --toggle-knob: light-dark(#ffffff, #3a404c);
+  --toggle-on: light-dark(#15171c, #eceef2);
+  --toggle-off: light-dark(#5a6070, #949bab);
+
+  --radius: 14px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.4;
+}
+
+a {
+  color: var(--primary);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+input[type='number'],
+select {
+  font: inherit;
+  font-size: 1.125rem;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  width: 100%;
+}
+
+input[type='number']:disabled {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

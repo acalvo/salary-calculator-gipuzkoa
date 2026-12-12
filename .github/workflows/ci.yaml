@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - '*'
+
+# A new push to main waits for the previous deploy instead of racing it
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: prepare
+        run: npm ci
+
+      - name: check
+        run: npm run check
+
+      - name: test
+        run: npm test
+
+      - name: build
+        run: npm run build
+        env:
+          BASE_PATH: /sueldo
+
+      # Publishes on https://www.albertocalvo.com/sueldo/
+      - name: release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Missing repository secrets FTP_HOST, FTP_USERNAME and FTP_PASSWORD"
+            exit 1
+          fi
+          sudo apt-get update
+          sudo apt-get install -y lftp
+          mkdir -p ~/.ssh && ssh-keyscan "$FTP_HOST" >> ~/.ssh/known_hosts
+          lftp -c "open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" sftp://$FTP_HOST; mirror -eR build sueldo"
